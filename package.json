@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/test.mjs",
+    "check": "node scripts/privacy.mjs",
+    "browser": "node scripts/browser.mjs",
+    "performance": "node scripts/performance.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright-core": "1.58.2"
+  }
+}

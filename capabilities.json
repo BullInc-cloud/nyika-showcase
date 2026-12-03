@@ -1,0 +1,45 @@
+{
+  "edition": "M08.1",
+  "baseline": {
+    "privateRelease": "M09",
+    "productionVersion": 11,
+    "commit": "01dfdcb"
+  },
+  "implemented": [
+    "milk sessions",
+    "daily weekly monthly reports",
+    "historical herd status",
+    "cow trends",
+    "supply deliveries",
+    "running-low alerts",
+    "Farm Updates",
+    "grouped Farm Expenses",
+    "corrections and void audit",
+    "deduplicated confirmed supply summaries"
+  ],
+  "simulated": [
+    "browser-local persistence",
+    "Owner perspective",
+    "Supervisor perspective",
+    "Family Reporter perspective"
+  ],
+  "disabled": [
+    "financial emails",
+    "live connections"
+  ],
+  "planned": [
+    "coffee",
+    "avocado",
+    "macadamia",
+    "property"
+  ],
+  "publicFiles": [
+    "index.html",
+    "app.mjs",
+    "model.mjs",
+    "capabilities.json",
+    "assets/nyika-logo.png",
+    "data/farm.json",
+    "data/overview.json"
+  ]
+}

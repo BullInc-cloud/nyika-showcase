@@ -1,0 +1,5 @@
+import {readdir,readFile,stat} from 'node:fs/promises';import assert from 'node:assert/strict';
+const manifest=JSON.parse(await readFile('capabilities.json'));async function walk(dir){let out=[];for(const e of await readdir(dir,{withFileTypes:true})){const p=dir+'/'+e.name;out.push(...e.isDirectory()?await walk(p):[p])}return out}
+const files=await walk('dist');assert.deepEqual(files.map(f=>f.slice(5)).sort(),manifest.publicFiles.slice().sort(),'Unexpected public artifact');
+const prohibited=[/AIza[\w-]{30,}/,/-----BEGIN .*PRIVATE KEY/,/script\.google\.com\/macros\//,/docs\.google\.com\/spreadsheets\//,/"scriptId"\s*:/,/"refresh_token"\s*:/,/\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b/,/CONFIGURE_/,/\.clasp\.json/];
+let size=0;for(const file of files){size+=(await stat(file)).size;if(file.endsWith('.png'))continue;const text=await readFile(file,'utf8');assert(!prohibited.some(r=>r.test(text)),'Privacy rule matched in '+file)}assert(size<=1500000,'Artifact exceeds initial uncompressed budget');console.log('Explicit public allowlist and privacy rules passed; total artifact bytes:',size);
