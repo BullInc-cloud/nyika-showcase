@@ -1,0 +1,34 @@
+{
+  "errors": [],
+  "overflow": [],
+  "maxInteractionMs": 940,
+  "layouts": 40,
+  "metrics": {
+    "lcp": 120,
+    "cls": 0,
+    "resources": [
+      {
+        "name": "/assets/nyika-logo.png",
+        "bytes": 42925
+      },
+      {
+        "name": "/app.mjs",
+        "bytes": 12246
+      },
+      {
+        "name": "/model.mjs",
+        "bytes": 5112
+      },
+      {
+        "name": "/data/overview.json",
+        "bytes": 47709
+      },
+      {
+        "name": "/data/farm.json",
+        "bytes": 540062
+      }
+    ]
+  },
+  "workflows": "milk replacement, delivery draft/confirm, grouped expense create/correct/void, role boundaries, CSV, reload persistence, reset passed",
+  "conditions": "Headless Brave; local HTTP; no network or CPU throttling; not mobile field performance"
+}
