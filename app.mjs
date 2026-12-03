@@ -3,7 +3,8 @@ const $=id=>document.getElementById(id),key='nyika-showcase-m081-v1';let base=aw
 let full=false;async function ensureFull(){if(full)return;const original=await fetch('data/farm.json').then(r=>{if(!r.ok)throw Error('Dataset unavailable');return r.json()});let stored=false;try{stored=!!localStorage.getItem(key)}catch{}if(!stored)data=structuredClone(original);base=original;full=true}
 let data,page='Overview';const clone=()=>structuredClone(base);try{const stored=JSON.parse(localStorage.getItem(key));data=stored?.schema===1&&Array.isArray(stored.milk)?stored:clone()}catch{data=clone();$('notice').textContent='Browser storage unavailable or invalid; using the original dataset.'}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const litres=v=>(v/10).toLocaleString('en-KE',{maximumFractionDigits:1})+' L',money=v=>'KES '+v.toLocaleString('en-KE'),card=(a,b,c='')=>`<section class="card metric"><small>${a}</small><strong>${b}</strong><em>${c}</em></section>`;
+const litreFormat=new Intl.NumberFormat('en-KE',{maximumFractionDigits:1}),moneyFormat=new Intl.NumberFormat('en-KE');
+const litres=v=>litreFormat.format(v/10)+' L',money=v=>'KES '+moneyFormat.format(v),card=(a,b,c='')=>`<section class="card metric"><small>${a}</small><strong>${b}</strong><em>${c}</em></section>`;
 function hasSaved(){try{return !!localStorage.getItem(key)}catch{return false}}
 function persist(){try{localStorage.setItem(key,JSON.stringify(data));$('notice').textContent='Simulation saved in this browser.'}catch{$('notice').textContent='Storage is full or unavailable. Changes last for this page only.'}}
 function render(){
@@ -34,3 +35,4 @@ function chart(days){if(!days.length)return '<p>No records</p>';const max=Math.m
 for(const id of ['role','date','period'])$(id).onchange=async()=>{await ensureFull();render()};
 $('reset').onclick=async()=>{await ensureFull();data=clone();try{localStorage.removeItem(key)}catch{}$('notice').textContent='Original fictional dataset restored.';render()};
 render();
+document.documentElement.dataset.ready='true';

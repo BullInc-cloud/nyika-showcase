@@ -32,8 +32,14 @@ export function report(data,start,end){
  const within=r=>r.date>=start&&r.date<=end,rows=data.milk.filter(within),active=data.expenses.filter(r=>within(r)&&r.status==='active');
  const linked=new Set(active.map(r=>r.deliveryId).filter(Boolean));const purchases=data.deliveries.filter(r=>within(r)&&r.status==='confirmed'&&!linked.has(r.id));
  const total=rows.reduce((n,r)=>n+(r.value??0),0),general=active.reduce((n,r)=>n+r.items.reduce((s,x)=>s+x.amount,0),0),supplies=purchases.reduce((n,r)=>n+r.quantity*r.price,0);
- const daily=Object.entries(Object.groupBy(rows,r=>r.date)).map(([date,rs])=>({date,total:rs.reduce((n,r)=>n+(r.value??0),0),complete:rs.length===data.cows.length*2&&rs.every(r=>r.value!==null)}));
+ const days=new Map(),cowStats=new Map(data.cows.map(c=>[c.id,{active:0,count:0,total:0,missing:false}]));
+ for(const row of rows){
+  let date=days.get(row.date);if(!date){date={date:row.date,total:0,count:0,complete:true};days.set(row.date,date)}
+  date.total+=row.value??0;date.count++;if(row.value===null)date.complete=false;
+  const cow=cowStats.get(row.cow);if(cow&&row.status==='lactating'){cow.active++;if(row.value===null)cow.missing=true;else{cow.count++;cow.total+=row.value}}
+ }
+ const daily=Array.from(days.values(),({count,...date})=>({...date,complete:date.complete&&count===data.cows.length*2}));
  const distribution=data.distribution.filter(within).reduce((n,r)=>n+r.sold+r.home+r.calves,0);
- const performance=data.cows.map(c=>{const rs=rows.filter(r=>r.cow===c.id&&r.status==='lactating');const observed=rs.filter(r=>r.value!==null);return {...c,total:observed.reduce((n,r)=>n+r.value,0),average:observed.length?observed.reduce((n,r)=>n+r.value,0)/observed.length*2:null,classification:!rs.length?'Dry':rs.some(r=>r.value===null)?'Incomplete':observed.reduce((n,r)=>n+r.value,0)/observed.length*2>=13?'Steady':'Review'}});
+ const performance=data.cows.map(c=>{const stats=cowStats.get(c.id),average=stats.count?stats.total/stats.count*2:null;return {...c,total:stats.total,average,classification:!stats.active?'Dry':stats.missing?'Incomplete':average>=13?'Steady':'Review'}});
  return {total,general,supplies,expenditure:general+supplies,daily,performance,missing:rows.filter(r=>r.value===null).length,difference:total-distribution,active,purchases};
 }
