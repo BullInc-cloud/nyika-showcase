@@ -1,0 +1,127 @@
+{
+  "browser": "157.0.8103.79",
+  "conditions": "Headless Brave/Chrome, three fresh browser contexts, cold cache, 390x844, DPR1, 4x CPU slowdown, 1.6Mbps down, 150ms latency, local HTTP without compression; annual report after full-year data loads",
+  "runs": [
+    {
+      "initial": {
+        "lcp": 2288,
+        "cls": 0,
+        "element": "SECTION",
+        "bytes": 119046,
+        "resources": [
+          {
+            "name": "/model.mjs",
+            "start": 437.30000001192093,
+            "end": 659.1000000238419,
+            "bytes": 5347
+          },
+          {
+            "name": "/data/overview.json",
+            "start": 443.60000002384186,
+            "end": 1117.5,
+            "bytes": 47709
+          },
+          {
+            "name": "/assets/nyika-logo.png",
+            "start": 446.80000001192093,
+            "end": 1154.6000000238419,
+            "bytes": 42925
+          },
+          {
+            "name": "/app.mjs",
+            "start": 447.30000001192093,
+            "end": 772.1999999880791,
+            "bytes": 12395
+          },
+          {
+            "name": "/favicon.ico",
+            "start": 2516.800000011921,
+            "end": 2820.199999988079,
+            "bytes": 300
+          }
+        ]
+      },
+      "annualCalculationAndDomMs": 1066.6000000238419,
+      "errors": []
+    },
+    {
+      "initial": {
+        "lcp": 3196,
+        "cls": 0,
+        "element": "SECTION",
+        "bytes": 118746,
+        "resources": [
+          {
+            "name": "/model.mjs",
+            "start": 875.6999999880791,
+            "end": 1183.5,
+            "bytes": 5347
+          },
+          {
+            "name": "/data/overview.json",
+            "start": 951.5,
+            "end": 1491.199999988079,
+            "bytes": 47709
+          },
+          {
+            "name": "/assets/nyika-logo.png",
+            "start": 1042.5999999642372,
+            "end": 1970.7999999523163,
+            "bytes": 42925
+          },
+          {
+            "name": "/app.mjs",
+            "start": 1056.5,
+            "end": 1371.5,
+            "bytes": 12395
+          }
+        ]
+      },
+      "annualCalculationAndDomMs": 182.5,
+      "errors": []
+    },
+    {
+      "initial": {
+        "lcp": 2864,
+        "cls": 0,
+        "element": "SECTION",
+        "bytes": 118746,
+        "resources": [
+          {
+            "name": "/model.mjs",
+            "start": 814.5999999642372,
+            "end": 1140.3999999761581,
+            "bytes": 5347
+          },
+          {
+            "name": "/data/overview.json",
+            "start": 818.6999999880791,
+            "end": 1452.300000011921,
+            "bytes": 47709
+          },
+          {
+            "name": "/assets/nyika-logo.png",
+            "start": 826.8999999761581,
+            "end": 2213.399999976158,
+            "bytes": 42925
+          },
+          {
+            "name": "/app.mjs",
+            "start": 828,
+            "end": 1277,
+            "bytes": 12395
+          }
+        ]
+      },
+      "annualCalculationAndDomMs": 213.69999998807907,
+      "errors": []
+    }
+  ],
+  "medians": {
+    "lcp": 2864,
+    "cls": 0,
+    "bytes": 118746,
+    "annualCalculationAndDomMs": 213.69999998807907
+  },
+  "passed": false
+}

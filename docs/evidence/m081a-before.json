@@ -1,0 +1,290 @@
+{
+  "browser": "157.0.8103.79",
+  "results": [
+    {
+      "initial": {
+        "lcp": 2048,
+        "cls": 0.040430358707126975,
+        "element": "SECTION",
+        "resources": [
+          {
+            "name": "/assets/nyika-logo.png",
+            "start": 459.19999998807907,
+            "end": 911.3000000119209,
+            "bytes": 42925
+          },
+          {
+            "name": "/app.mjs",
+            "start": 489.69999998807907,
+            "end": 791,
+            "bytes": 12265
+          },
+          {
+            "name": "/model.mjs",
+            "start": 1986.5,
+            "end": 2201.300000011921,
+            "bytes": 5112
+          },
+          {
+            "name": "/data/overview.json",
+            "start": 2223.099999964237,
+            "end": 2658.800000011921,
+            "bytes": 47709
+          },
+          {
+            "name": "/favicon.ico",
+            "start": 2635.899999976158,
+            "end": 2801.199999988079,
+            "bytes": 300
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:8766/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 2228.300000011921,
+          "navigationId": 6986,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 33,
+          "domainLookupStart": 58.19999998807907,
+          "domainLookupEnd": 59.09999996423721,
+          "connectStart": 59.09999996423721,
+          "secureConnectionStart": 0,
+          "connectEnd": 59.69999998807907,
+          "requestStart": 60.5,
+          "responseStart": 210.80000001192093,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 210.80000001192093,
+          "responseEnd": 266.19999998807907,
+          "transferSize": 9789,
+          "encodedBodySize": 9489,
+          "decodedBodySize": 9489,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 1769,
+          "domContentLoadedEventStart": 2223.5,
+          "domContentLoadedEventEnd": 2223.599999964237,
+          "domComplete": 2228.199999988079,
+          "loadEventStart": 2228.300000011921,
+          "loadEventEnd": 2228.300000011921,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "high"
+          }
+        }
+      },
+      "annualMs": 404.19999998807907,
+      "diagnostics": {
+        "calculation": 119.80000001192093,
+        "formatting": 130,
+        "reusedFormatter": 3.900000035762787,
+        "domNodes": 1191
+      }
+    },
+    {
+      "initial": {
+        "lcp": 2268,
+        "cls": 0.040430358707126975,
+        "element": "SECTION",
+        "resources": [
+          {
+            "name": "/assets/nyika-logo.png",
+            "start": 443.5999999642372,
+            "end": 1031.5999999642372,
+            "bytes": 42925
+          },
+          {
+            "name": "/app.mjs",
+            "start": 454.5,
+            "end": 880.8999999761581,
+            "bytes": 12265
+          },
+          {
+            "name": "/model.mjs",
+            "start": 2301.699999988079,
+            "end": 2500.599999964237,
+            "bytes": 5112
+          },
+          {
+            "name": "/data/overview.json",
+            "start": 2784.599999964237,
+            "end": 3190.899999976158,
+            "bytes": 47709
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:8766/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 2954.899999976158,
+          "navigationId": 5052,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 3.5,
+          "domainLookupStart": 10.899999976158142,
+          "domainLookupEnd": 11.300000011920929,
+          "connectStart": 11.300000011920929,
+          "secureConnectionStart": 0,
+          "connectEnd": 11.800000011920929,
+          "requestStart": 12,
+          "responseStart": 162.19999998807907,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 162.19999998807907,
+          "responseEnd": 221.5,
+          "transferSize": 9789,
+          "encodedBodySize": 9489,
+          "decodedBodySize": 9489,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 2364.099999964237,
+          "domContentLoadedEventStart": 2795.199999988079,
+          "domContentLoadedEventEnd": 2875.300000011921,
+          "domComplete": 2907.399999976158,
+          "loadEventStart": 2908.699999988079,
+          "loadEventEnd": 2954.899999976158,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "low"
+          }
+        }
+      },
+      "annualMs": 338.69999998807907,
+      "diagnostics": {
+        "calculation": 398.30000001192093,
+        "formatting": 499.69999998807907,
+        "reusedFormatter": 18.5,
+        "domNodes": 1191
+      }
+    },
+    {
+      "initial": {
+        "lcp": 1808,
+        "cls": 0.040430358707126975,
+        "element": "SECTION",
+        "resources": [
+          {
+            "name": "/assets/nyika-logo.png",
+            "start": 628,
+            "end": 1071.5999999642372,
+            "bytes": 42925
+          },
+          {
+            "name": "/app.mjs",
+            "start": 637.5999999642372,
+            "end": 928.8999999761581,
+            "bytes": 12265
+          },
+          {
+            "name": "/model.mjs",
+            "start": 1785.3999999761581,
+            "end": 2003.300000011921,
+            "bytes": 5112
+          },
+          {
+            "name": "/data/overview.json",
+            "start": 2287.899999976158,
+            "end": 2701.399999976158,
+            "bytes": 47709
+          }
+        ],
+        "navigation": {
+          "name": "http://127.0.0.1:8766/",
+          "entryType": "navigation",
+          "startTime": 0,
+          "duration": 2363.5,
+          "navigationId": 270,
+          "initiatorType": "navigation",
+          "deliveryType": "",
+          "nextHopProtocol": "http/1.1",
+          "renderBlockingStatus": "non-blocking",
+          "contentType": "text/html",
+          "contentEncoding": "",
+          "workerStart": 0,
+          "workerRouterEvaluationStart": 0,
+          "workerCacheLookupStart": 0,
+          "workerMatchedSourceType": "",
+          "workerFinalSourceType": "",
+          "redirectStart": 0,
+          "redirectEnd": 0,
+          "fetchStart": 5.199999988079071,
+          "domainLookupStart": 15.899999976158142,
+          "domainLookupEnd": 16.399999976158142,
+          "connectStart": 16.399999976158142,
+          "secureConnectionStart": 0,
+          "connectEnd": 17,
+          "requestStart": 17.30000001192093,
+          "responseStart": 167.5,
+          "firstInterimResponseStart": 0,
+          "finalResponseHeadersStart": 167.5,
+          "responseEnd": 216.39999997615814,
+          "transferSize": 9789,
+          "encodedBodySize": 9489,
+          "decodedBodySize": 9489,
+          "responseStatus": 200,
+          "serverTiming": [],
+          "unloadEventStart": 0,
+          "unloadEventEnd": 0,
+          "domInteractive": 1507.0999999642372,
+          "domContentLoadedEventStart": 2321.800000011921,
+          "domContentLoadedEventEnd": 2336.199999988079,
+          "domComplete": 2363.399999976158,
+          "loadEventStart": 2363.5,
+          "loadEventEnd": 2363.5,
+          "type": "navigate",
+          "redirectCount": 0,
+          "activationStart": 0,
+          "criticalCHRestart": 0,
+          "notRestoredReasons": null,
+          "confidence": {
+            "randomizedTriggerRate": 0.4994798,
+            "value": "low"
+          }
+        }
+      },
+      "annualMs": 294.0999999642372,
+      "diagnostics": {
+        "calculation": 50.30000001192093,
+        "formatting": 83.30000001192093,
+        "reusedFormatter": 4.899999976158142,
+        "domNodes": 1191
+      }
+    }
+  ]
+}

@@ -11,3 +11,5 @@ Current remote Pages configuration is **legacy main/root**. The candidate workfl
 A private release requires a manual showcase review: compare its release evidence to capabilities.json, document implemented/simulated/planned changes, generate fictional records and open a public-only candidate. No private source or history is copied automatically. This manual requirement has no machine-enforced private-repository integration in this candidate.
 
 Rollback after an authorized publication: select the preserved public rollback commit, validate/rebuild and explicitly authorize its publication through the same process. Do not reset or rewrite public history. Private production Version 10 rollback remains independent and is outside this task.
+
+M08.1A performance closure: `npm run performance` now measures three fresh contexts under the original mobile throttling and gates on median LCP, CLS, initial transfer and annual report calculation/DOM/frame time. Preserve all samples; do not substitute a best run. Current measured results and limitations are appended to ACCEPTANCE.md. No release or rollback authorization has changed.
