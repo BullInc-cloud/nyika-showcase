@@ -1,7 +1,7 @@
 import {server} from './serve.mjs';
 import {chromium} from 'playwright-core';
 const conditions={viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true};
-const executablePath=process.env.CHROME_PATH || (process.platform==='darwin'?'/Applications/Brave Browser.app/Contents/MacOS/Brave Browser':'/usr/bin/google-chrome');
+const executablePath=process.env.CHROME_PATH || (process.platform==='darwin'?'/Applications/Brave Browser.app/Contents/MacOS/Brave Browser':chromium.executablePath());
 const browser=await chromium.launch({executablePath,headless:true,args:['--no-sandbox']});
 const runs=[];
 try{
