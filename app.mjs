@@ -1,4 +1,4 @@
-import {bounds,report} from './model.mjs';
+import {bounds,report,projectStock} from './model.mjs';
 const $=id=>document.getElementById(id),key='nyika-showcase-m081-v1',stockKey='nyika-showcase-stock-m10-v1';let base=await fetch('data/overview.json').then(r=>{if(!r.ok)throw Error('Dataset unavailable');return r.json()});const stockFixture=await fetch('data/stock.json').then(r=>{if(!r.ok)throw Error('Stock fixture unavailable');return r.json()});
 let full=false;async function ensureFull(){if(full)return;const original=await fetch('data/farm.json').then(r=>{if(!r.ok)throw Error('Dataset unavailable');return r.json()});let stored=false;try{stored=!!localStorage.getItem(key)}catch{}if(!stored)data=structuredClone(original);base=original;full=true}
 let data,page='Overview';
