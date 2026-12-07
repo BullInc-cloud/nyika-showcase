@@ -43,3 +43,16 @@ export function report(data,start,end){
  const performance=data.cows.map(c=>{const stats=cowStats.get(c.id),average=stats.count?stats.total/stats.count*2:null;return {...c,total:stats.total,average,classification:!stats.active?'Dry':stats.missing?'Incomplete':average>=13?'Steady':'Review'}});
  return {total,general,supplies,expenditure:general+supplies,daily,performance,missing:rows.filter(r=>r.value===null).length,difference:total-distribution,active,purchases};
 }
+
+// Stock is projected from dated fictional events. Null opening means pending, zero is recorded.
+export function projectStock(products,events,start,end){
+ return products.map(product=>{
+  const rows=events.filter(e=>e.product===product.id&&e.date<=end).sort((a,b)=>a.date.localeCompare(b.date));
+  const opening=rows.find(e=>e.type==='opening');
+  if(!opening)return {product:product.name,productId:product.id,unit:product.unit,balance:null,received:0,issued:0,opening:null};
+  const received=rows.filter(e=>e.type==='delivery'&&e.date>=start&&e.date>opening.date).reduce((n,e)=>n+e.quantity*e.kgPerUnit,0);
+  const issued=rows.filter(e=>e.type==='issue'&&e.date>=start&&e.date>opening.date).reduce((n,e)=>n+e.quantity,0);
+  const balance=rows.filter(e=>e.date>opening.date).reduce((n,e)=>n+(e.type==='delivery'?e.quantity*e.kgPerUnit:e.type==='issue'?-e.quantity:0),opening.quantity);
+  return {product:product.name,productId:product.id,unit:product.unit,balance,received,issued,opening:opening.quantity};
+ });
+}

@@ -6,7 +6,7 @@ const overview={...d,annualRecorded:d.milk.reduce((n,r)=>n+(r.value??0),0)};
 for(const key of ['milk','distribution','deliveries','expenses','events'])overview[key]=d[key].filter(r=>r.date>='2025-12-01');
 await writeFile('data/overview.json',JSON.stringify(overview));
 await rm('dist',{recursive:true,force:true});await mkdir('dist/assets',{recursive:true});await mkdir('dist/data',{recursive:true});
-for(const f of ['index.html','app.mjs','model.mjs','capabilities.json','assets/nyika-logo.png','data/farm.json','data/overview.json'])await copyFile(f,'dist/'+f);
+for(const f of ['index.html','app.mjs','model.mjs','capabilities.json','assets/nyika-logo.png','data/farm.json','data/overview.json','data/stock.json'])await copyFile(f,'dist/'+f);
 console.log(JSON.stringify({cows:d.cows.length,readings:d.milk.length,deliveries:d.deliveries.length,expenses:d.expenses.length,events:d.events.length,litres:d.milk.reduce((n,r)=>n+(r.value??0),0)/10}));
 
 const r=report(d,'2025-12-01','2025-12-31');

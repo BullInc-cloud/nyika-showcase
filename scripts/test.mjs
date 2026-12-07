@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {generate,report,bounds,day} from '../model.mjs';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {generate,report,bounds,day,projectStock} from '../model.mjs';
 const d=generate(),annual=report(d,'2025-01-01','2025-12-31');
 test('determinism and seed sensitivity',()=>{assert.deepEqual(d,generate());assert.notDeepEqual(d,generate(9))});
 test('individual, session, daily, weekly, monthly and annual sums reconcile exactly in decilitres',()=>{const sum=rows=>rows.reduce((n,r)=>n+(r.value??0),0);assert.equal(annual.total,sum(d.milk));assert.equal(annual.total,annual.performance.reduce((n,c)=>n+c.total,0));assert.equal(annual.total,annual.daily.reduce((n,x)=>n+x.total,0));let months=0,weeks=0;for(let i=1;i<=12;i++)months+=report(d,...bounds(`2025-${String(i).padStart(2,'0')}-01`,'monthly')).total;for(let i=0;i<365;i+=7)weeks+=report(d,day(i),day(Math.min(364,i+6))).total;assert.equal(months,annual.total);assert.equal(weeks,annual.total);for(const x of annual.daily)assert.equal(x.total,['AM','PM'].reduce((n,s)=>n+sum(d.milk.filter(r=>r.date===x.date&&r.session===s)),0))});
@@ -6,3 +6,10 @@ test('missing is distinct from dry zero and historical status remains',()=>{asse
 test('date bounds and signed distribution discrepancy',()=>{assert.deepEqual(bounds('2025-01-01','weekly'),['2024-12-30','2025-01-05']);assert.deepEqual(bounds('2024-02-10','monthly'),['2024-02-01','2024-02-29']);assert.throws(()=>bounds('2025-02-30','daily'));const x=structuredClone(d);x.distribution=[{date:'2025-01-01',sold:99999,home:0,calves:0}];assert(report(x,'2025-01-01','2025-01-01').difference<0)});
 test('confirmed/draft, linked deduplication, void releases purchase',()=>{const x=structuredClone(d);x.expenses=[];x.deliveries=[{id:'D',date:'2025-01-01',quantity:2,price:100,status:'confirmed'},{id:'draft',date:'2025-01-01',quantity:5,price:999,status:'draft'}];assert.equal(report(x,'2025-01-01','2025-01-01').expenditure,200);x.expenses=[{date:'2025-01-01',deliveryId:'D',status:'active',items:[{amount:200}]}];assert.equal(report(x,'2025-01-01','2025-01-01').expenditure,200);x.expenses[0].status='void';assert.equal(report(x,'2025-01-01','2025-01-01').expenditure,200)});
 test('calibration and event dates',()=>{assert(annual.total/10>30000&&annual.total/10<37000);assert.equal(d.products.length,12);assert(d.deliveries.length>=60&&d.deliveries.length<=100);assert(d.expenses.length>=150&&d.expenses.length<=250);assert(d.events.length>=40&&d.events.length<=70);assert.equal(d.alerts[0].date,'2025-12-24')});
+
+test('stock projection distinguishes pending and zero and applies packaging weights once',()=>{
+ const products=[{id:'a',name:'Feed',unit:'kg'},{id:'b',name:'Salt',unit:'kg'}];
+ const events=[{type:'opening',product:'a',date:'2025-12-01',quantity:0},{type:'delivery',product:'a',date:'2025-12-02',quantity:2,kgPerUnit:70},{type:'issue',product:'a',date:'2025-12-03',quantity:35}];
+ const rows=projectStock(products,events,'2025-12-01','2025-12-31');
+ assert.equal(rows[0].balance,105);assert.equal(rows[0].received,140);assert.equal(rows[0].issued,35);assert.equal(rows[1].balance,null);
+});

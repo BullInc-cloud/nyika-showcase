@@ -6,7 +6,8 @@
     "test": "node --test scripts/test.mjs",
     "check": "node scripts/privacy.mjs",
     "browser": "node scripts/browser.mjs",
-    "performance": "node scripts/performance.mjs"
+    "performance": "node scripts/performance.mjs",
+    "prepare-showcase": "node scripts/prepare-showcase.mjs"
   },
   "engines": {
     "node": ">=22"

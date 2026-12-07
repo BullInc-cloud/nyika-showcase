@@ -1,9 +1,9 @@
 {
-  "edition": "M08.1",
+  "edition": "M10 showcase candidate",
   "baseline": {
-    "privateRelease": "M09",
-    "productionVersion": 11,
-    "commit": "01dfdcb"
+    "privateRelease": "M10",
+    "productionVersion": 12,
+    "commit": "28ec780"
   },
   "implemented": [
     "milk sessions",
@@ -15,7 +15,13 @@
     "Farm Updates",
     "grouped Farm Expenses",
     "corrections and void audit",
-    "deduplicated confirmed supply summaries"
+    "deduplicated confirmed supply summaries",
+    "stock opening counts",
+    "packaging weights",
+    "fictional feed issues",
+    "delivery receipts",
+    "stock balances and movement reports",
+    "pending versus recorded zero"
   ],
   "simulated": [
     "browser-local persistence",
@@ -40,6 +46,12 @@
     "capabilities.json",
     "assets/nyika-logo.png",
     "data/farm.json",
-    "data/overview.json"
-  ]
+    "data/overview.json",
+    "data/stock.json"
+  ],
+  "automation": {
+    "preparation": "npm run prepare-showcase creates seeded private-only candidate data and checks its stock projection",
+    "publication": "manual owner-approved Pages workflow dispatch",
+    "requiresFeatureAdaptation": true
+  }
 }
